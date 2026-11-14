@@ -139,15 +139,15 @@ subprojects {
         }
 
         repositories {
-            if (project.hasProperty("mavenUsername") && project.hasProperty("mavenPassword") && project.hasProperty("mavenURL")) {
-                project.logger.lifecycle("Adding maven from secrets")
-
+            val mavenUsername = providers.environmentVariable("MAVEN_USERNAME")
+            val mavenPassword = providers.environmentVariable("MAVEN_PASSWORD")
+            if (mavenUsername.isPresent && mavenPassword.isPresent) {
                 maven {
+                    url = uri("https://maven.createmod.net")
                     credentials {
-                        username = project.property("mavenUsername").toString()
-                        password = project.property("mavenPassword").toString()
+                        username = mavenUsername.get()
+                        password = mavenPassword.get()
                     }
-                    url = URI.create(project.property("mavenURL").toString())
                 }
             }
         }
