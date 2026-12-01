@@ -19,7 +19,11 @@ public interface SuperByteBuffer {
 		return LightCoordsUtil.pack(Math.max(blockLight1, blockLight2), Math.max(skyLight1, skyLight2));
 	}
 
-	void renderInto(PoseStack ms, VertexConsumer consumer);
+	default void renderInto(PoseStack ms, VertexConsumer consumer) {
+		renderInto(ms.last(), consumer);
+	}
+
+	void renderInto(PoseStack.Pose ms, VertexConsumer consumer);
 
 	boolean isEmpty();
 

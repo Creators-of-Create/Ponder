@@ -71,7 +71,7 @@ public class ShadeSeparatingSuperByteBuffer implements SuperByteBuffer {
 		this(template, new int[0]);
 	}
 
-	public void renderInto(PoseStack input, VertexConsumer builder) {
+	public void renderInto(PoseStack.Pose input, VertexConsumer builder) {
 		if (isEmpty()) {
 			return;
 		}
@@ -80,13 +80,13 @@ public class ShadeSeparatingSuperByteBuffer implements SuperByteBuffer {
 			WORLD_LIGHT_CACHE.clear();
 		}
 
-		Matrix4f modelMat = this.modelMat.set(input.last()
+		Matrix4f modelMat = this.modelMat.set(input
 			.pose());
 		Matrix4f localTransforms = transforms.last()
 			.pose();
 		modelMat.mul(localTransforms);
 
-		Matrix3f normalMat = this.normalMat.set(input.last()
+		Matrix3f normalMat = this.normalMat.set(input
 			.normal());
 		Matrix3f localNormalTransforms = transforms.last()
 			.normal();
