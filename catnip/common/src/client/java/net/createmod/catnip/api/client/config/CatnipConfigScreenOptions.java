@@ -1,13 +1,13 @@
 package net.createmod.catnip.api.client.config;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 import net.createmod.catnip.api.Catnip;
 import net.createmod.catnip.api.platform.services.PlatformHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.HashMap;
-import java.util.Map;
 
 /// Per-mod options for Catnip's config screens.
 /// @param shadowBlock the BlockState to render in the background. May be air to render nothing.
@@ -15,7 +15,8 @@ public record CatnipConfigScreenOptions(BlockState shadowBlock) {
 	public static final CatnipConfigScreenOptions NO_BLOCK = new CatnipConfigScreenOptions(Blocks.AIR);
 	public static final CatnipConfigScreenOptions DEFAULT = new CatnipConfigScreenOptions(Blocks.CRIMSON_ROOTS);
 
-	private static final Map<String, CatnipConfigScreenOptions> optionsByMod = new HashMap<>();
+	// This is a ConcurrentHashMap in order to avoid thread safety issues on neoforge
+	private static final Map<String, CatnipConfigScreenOptions> optionsByMod = new ConcurrentHashMap<>();
 
 	static {
 		register(Catnip.ID, DEFAULT);
