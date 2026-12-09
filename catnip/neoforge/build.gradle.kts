@@ -6,6 +6,8 @@ plugins {
 neoForge {
     version = libs.versions.neoforge.get()
 
+    interfaceInjectionData.from(file("src/main/resources/META-INF/interface_injections.json"))
+
     runs {
         create("client") {
             client()

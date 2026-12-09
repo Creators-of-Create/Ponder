@@ -4,6 +4,7 @@
   "package": "net.createmod.catnip.impl.neoforge.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "LevelRendererMixin",
     "ParticleEngineAccessor"
   ],
   "injectors": {
@@ -11,8 +12,5 @@
   },
   "overwrites": {
     "requireAnnotations": true
-  },
-  "mixins": [
-    "LevelRendererMixin"
-  ]
+  }
 }

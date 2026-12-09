@@ -1,0 +1,5 @@
+{
+  "net/minecraft/client/renderer/OrderedSubmitNodeCollector": [
+    "net/createmod/catnip/impl/client/render/submit/CatnipOrderedSubmitNodeCollectorExtension"
+  ]
+}

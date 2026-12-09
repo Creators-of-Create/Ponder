@@ -1,10 +1,13 @@
 package net.createmod.catnip.api.nbt;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.UnaryOperator;
+
+import net.minecraft.world.entity.Entity;
 
 import org.jspecify.annotations.Nullable;
 
@@ -63,13 +66,10 @@ public final class NBTProcessors {
 			if (componentsOptional.isEmpty())
 				return data;
 			CompoundTag components = componentsOptional.get();
-			for (String key : components.keySet()) {
+			components.keySet().removeIf(key -> {
 				Optional<DataComponentType<?>> optionalType = BuiltInRegistries.DATA_COMPONENT_TYPE.get(Identifier.parse(key)).map(Reference::value);
-				optionalType.ifPresent(type -> {
-					if (ComponentProcessors.isUnsafeItemComponent(type))
-						components.remove(key);
-				});
-			}
+				return optionalType.isPresent() && ComponentProcessors.isUnsafeItemComponent(optionalType.get());
+			});
 			if (components.isEmpty())
 				compound.remove("components");
 			return data;

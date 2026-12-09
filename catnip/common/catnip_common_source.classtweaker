@@ -1,4 +1,7 @@
-accessWidener v1 official
+classTweaker v1 official
+
+# Interface Injection
+inject-interface net/minecraft/client/renderer/OrderedSubmitNodeCollector net/createmod/catnip/impl/client/render/submit/CatnipOrderedSubmitNodeCollectorExtension
 
 # this AW is only used in the common project at compile time.
 # these entries are actual access widenings. make sure these are mirrored in the platform projects.

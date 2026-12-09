@@ -4,7 +4,7 @@ plugins {
 }
 
 loom {
-    accessWidenerPath = file("src/main/resources/catnip.accesswidener")
+    accessWidenerPath = file("src/main/resources/catnip.classtweaker")
 
     mods.register("catnip") {
         sourceSet(sourceSets.main.get())

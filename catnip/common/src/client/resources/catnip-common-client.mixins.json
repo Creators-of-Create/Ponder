@@ -6,10 +6,17 @@
   "client": [
     "BufferBuilderAccessor",
     "ClientPacketListenerAccessor",
+    "FeatureRenderDispatcherMixin",
+    "GuiGraphicsExtractorAccessor",
     "LightingAccessor",
+    "MinecraftMixin",
+    "OrderedSubmitNodeCollectorMixin",
     "ParticleEngineAccessor",
     "RenderTypeAccessor",
     "ScreenAccessor",
+    "ScreenMixin",
+    "SubmitNodeCollectionMixin",
+    "SubmitNodeStorageMixin",
     "TimerAccessor"
   ],
   "injectors": {
@@ -17,10 +24,5 @@
   },
   "overwrites": {
     "requireAnnotations": true
-  },
-  "mixins": [
-    "GuiGraphicsExtractorAccessor",
-    "MinecraftMixin",
-    "ScreenMixin"
-  ]
+  }
 }

@@ -12,6 +12,9 @@ description = "Library for Create & Ponder"
 authors = "${authors}"
 credits = "${contributors}"
 
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
 [[mixins]]
 config = "catnip-common.mixins.json"
 
@@ -34,6 +37,3 @@ type="required"
 versionRange = "[${minecraft_version}]"
 ordering = "NONE"
 side = "BOTH"
-
-[[accessTransformers]]
-file="META-INF/accesstransformer.cfg"

@@ -9,5 +9,5 @@ dependencies {
 }
 
 loom {
-    accessWidenerPath = file("catnip_common_source.accesswidener")
+    accessWidenerPath = file("catnip_common_source.classtweaker")
 }
