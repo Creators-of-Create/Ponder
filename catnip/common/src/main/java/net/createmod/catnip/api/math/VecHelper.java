@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.phys.Vec3;
 
 public class VecHelper {
+	@Deprecated(forRemoval = true)
 	public static final Vec3 CENTER_OF_ORIGIN = new Vec3(.5, .5, .5);
 
 	public static Vec3 rotate(Vec3 vec, Vec3 rotationVec) {
@@ -98,6 +99,8 @@ public class VecHelper {
 		return direction.getUnitVec3().dot(vec.normalize()) > 0.125;
 	}
 
+	/// @deprecated Use [Vec3#atCenterOf(Vec3i)] instead
+	@Deprecated(forRemoval = true)
 	public static Vec3 getCenterOf(Vec3i pos) {
 		if (pos.equals(Vec3i.ZERO))
 			return CENTER_OF_ORIGIN;
@@ -110,15 +113,28 @@ public class VecHelper {
 			vec.z + (r.nextFloat() - .5f) * 2 * radius);
 	}
 
-	public static Vec3 axisAlingedPlaneOf(Vec3 vec) {
+	public static Vec3 axisAlignedPlaneOf(Vec3 vec) {
 		vec = vec.normalize();
 		return new Vec3(1, 1, 1).subtract(Math.abs(vec.x), Math.abs(vec.y), Math.abs(vec.z));
 	}
 
-	public static Vec3 axisAlingedPlaneOf(Direction face) {
-		return axisAlingedPlaneOf(face.getUnitVec3());
+	public static Vec3 axisAlignedPlaneOf(Direction face) {
+		return axisAlignedPlaneOf(face.getUnitVec3());
 	}
 
+	/// @deprecated Use [VecHelper#axisAlignedPlaneOf(Vec3)] instead
+	@Deprecated(forRemoval = true)
+	public static Vec3 axisAlingedPlaneOf(Vec3 vec) {
+		return axisAlignedPlaneOf(vec);
+	}
+
+	/// @deprecated Use [VecHelper#axisAlignedPlaneOf(Direction)] instead
+	@Deprecated(forRemoval = true)
+	public static Vec3 axisAlingedPlaneOf(Direction face) {
+		return axisAlignedPlaneOf(face);
+	}
+
+	@Deprecated(forRemoval = true)
 	public static ListTag writeNBT(Vec3 vec) {
 		ListTag listnbt = new ListTag();
 		listnbt.add(DoubleTag.valueOf(vec.x));
@@ -127,12 +143,14 @@ public class VecHelper {
 		return listnbt;
 	}
 
+	@Deprecated(forRemoval = true)
 	public static CompoundTag writeNBTCompound(Vec3 vec) {
 		CompoundTag compoundTag = new CompoundTag();
 		compoundTag.put("V", writeNBT(vec));
 		return compoundTag;
 	}
 
+	@Deprecated(forRemoval = true)
 	public static Vec3 readNBT(ListTag list) {
 		return new Vec3(
 			list.getDoubleOr(0, 0),
@@ -141,16 +159,19 @@ public class VecHelper {
 		);
 	}
 
+	@Deprecated(forRemoval = true)
 	public static Vec3 readNBTCompound(CompoundTag nbt) {
 		return readNBT(nbt.getList("V").orElseThrow());
 	}
 
+	@Deprecated(forRemoval = true)
 	public static void write(Vec3 vec, FriendlyByteBuf buffer) {
 		buffer.writeDouble(vec.x);
 		buffer.writeDouble(vec.y);
 		buffer.writeDouble(vec.z);
 	}
 
+	@Deprecated(forRemoval = true)
 	public static Vec3 read(FriendlyByteBuf buffer) {
 		return new Vec3(buffer.readDouble(), buffer.readDouble(), buffer.readDouble());
 	}
@@ -159,10 +180,14 @@ public class VecHelper {
 		return new Vec3(x, y, z).scale(1 / 16f);
 	}
 
+	/// @deprecated Use [Vec3i#get(Axis)] instead
+	@Deprecated(forRemoval = true)
 	public static int getCoordinate(Vec3i pos, Axis axis) {
 		return axis.choose(pos.getX(), pos.getY(), pos.getZ());
 	}
 
+	/// @deprecated Use [Vec3#get(Axis)] instead
+	@Deprecated(forRemoval = true)
 	public static float getCoordinate(Vec3 vec, Axis axis) {
 		return (float) axis.choose(vec.x, vec.y, vec.z);
 	}
@@ -182,6 +207,8 @@ public class VecHelper {
 			.scale(maxLength) : vec;
 	}
 
+	/// @deprecated Use [Mth#lerp(double, Vec3, Vec3)] instead
+	@Deprecated(forRemoval = true)
 	public static Vec3 lerp(float p, Vec3 from, Vec3 to) {
 		return from.add(to.subtract(from)
 			.scale(p));
@@ -207,6 +234,8 @@ public class VecHelper {
 		return new Vec3(Math.max(vec1.x, vec2.x), Math.max(vec1.y, vec2.y), Math.max(vec1.z, vec2.z));
 	}
 
+	/// @deprecated Use [Vec3#projectedOn(Vec3)] instead
+	@Deprecated(forRemoval = true)
 	public static Vec3 project(Vec3 vec, Vec3 ontoVec) {
 		if (ontoVec.equals(Vec3.ZERO))
 			return Vec3.ZERO;

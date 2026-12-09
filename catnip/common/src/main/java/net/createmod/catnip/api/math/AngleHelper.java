@@ -18,22 +18,21 @@ public class AngleHelper {
 		return facing == Direction.UP ? -90 : facing == Direction.DOWN ? 90 : 0;
 	}
 
-	public static float rad(double angle) {
-		if (angle == 0)
-			return 0;
-		return (float) (angle / 180 * Math.PI);
+	public static float rad(double angleDeg) {
+		return (float) (angleDeg * Mth.DEG_TO_RAD);
 	}
 
-	public static float deg(double angle) {
-		if (angle == 0)
-			return 0;
-		return (float) (angle * 180 / Math.PI);
+	public static float deg(double angleRad) {
+		return (float) (angleRad * Mth.RAD_TO_DEG);
 	}
 
+	/// @deprecated Use [Mth#rotLerp(double, double, double)] or [Mth#rotLerp(float, float, float)] instead
+	@Deprecated(forRemoval = true)
 	public static float angleLerp(double pct, double current, double target) {
 		return (float) (current + getShortestAngleDiff(current, target) * pct);
 	}
 
+	// TODO - See if Mth#wrapDegrees would work here instead
 	public static float getShortestAngleDiff(double current, double target) {
 		current = current % 360;
 		target = target % 360;
@@ -48,6 +47,8 @@ public class AngleHelper {
 		return diff;
 	}
 
+	/// @deprecated Use [Mth#wrapDegrees(float)] instead
+	@Deprecated(forRemoval = true)
 	public static float wrapAngle180(float angle) {
 		return (angle + 180) % 360 - 180;
 	}

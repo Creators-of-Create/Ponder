@@ -11,6 +11,8 @@ public class BBHelper {
 		);
 	}
 
+	/// @deprecated Use [BoundingBox#encapsulating(BoundingBox, BoundingBox)] instead
+	@Deprecated(forRemoval = true)
 	public static BoundingBox encapsulate(BoundingBox bb, BoundingBox bb2) {
 		return new BoundingBox(
 			Math.min(bb.minX(), bb2.minX()), Math.min(bb.minY(), bb2.minY()), Math.min(bb.minZ(), bb2.minZ()),

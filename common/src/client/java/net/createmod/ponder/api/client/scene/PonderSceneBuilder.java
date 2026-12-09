@@ -301,7 +301,7 @@ public class PonderSceneBuilder implements SceneBuilder {
 		@Override
 		public void showFilterSlotInput(Vec3 location, Direction side, int duration) {
 			location = location.add(side.getUnitVec3().scale(-3 / 128f));
-			Vec3 expands = VecHelper.axisAlingedPlaneOf(side).scale(11 / 128f);
+			Vec3 expands = VecHelper.axisAlignedPlaneOf(side).scale(11 / 128f);
 			addInstruction(new HighlightValueBoxInstruction(location, expands, duration));
 		}
 
