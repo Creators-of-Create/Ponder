@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 
-public abstract class PonderRenderTypes {
+public abstract class CatnipRenderTypes {
 	private static final RenderType GUI = RenderTypeAccessor.catnip$create(
 		createLayerName("gui"),
 		RenderSetup.builder(RenderPipelines.GUI)

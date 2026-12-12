@@ -212,7 +212,7 @@ public class PonderTagIndexScreen extends AbstractPonderScreen {
 		UIRenderHelper.streak(graphics, 0, 0, (streakHeight / 2), streakHeight, 280);
 
 		poseStack.scale(2f, 2f);
-		graphics.text(font, title, 3, 5, UIRenderHelper.COLOR_TEXT.getFirst().getRGB(), false);
+		graphics.text(font, title, 3, 5, UIRenderHelper.COLOR_TEXT.getFirst().getARGB(), false);
 
 		poseStack.popMatrix();
 		poseStack.translate(0, 50);
@@ -236,7 +236,7 @@ public class PonderTagIndexScreen extends AbstractPonderScreen {
 			.withBounds(maxWidth + 6, descHeight + 5)
 			.submit(graphics);
 
-		ClientFontHelper.drawSplitString(graphics, font, desc, 0, 0, maxWidth, UIRenderHelper.COLOR_TEXT.getFirst().getRGB());
+		ClientFontHelper.drawSplitString(graphics, font, desc, 0, 0, maxWidth, UIRenderHelper.COLOR_TEXT.getFirst().getARGB());
 		poseStack.popMatrix();
 
 		poseStack.translate(0, -80);
@@ -271,7 +271,7 @@ public class PonderTagIndexScreen extends AbstractPonderScreen {
 			.withBounds(stringWidth + 6, 10)
 			.submit(graphics);
 
-		graphics.text(font, categories, 0, 0, UIRenderHelper.COLOR_TEXT.getFirst().getRGB(), false);
+		graphics.text(font, categories, 0, 0, UIRenderHelper.COLOR_TEXT.getFirst().getARGB(), false);
 
 		poseStack.popMatrix();
 

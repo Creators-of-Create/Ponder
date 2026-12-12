@@ -9,6 +9,7 @@ import com.google.common.hash.Hashing;
 
 import net.createmod.catnip.api.data.Couple;
 import net.minecraft.network.chat.Style;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
@@ -31,10 +32,7 @@ public class Color {
 	}
 
 	public Color(int r, int g, int b, int a) {
-		value = ((a & 0xff) << 24) |
-			((r & 0xff) << 16) |
-			((g & 0xff) << 8) |
-			((b & 0xff) << 0);
+		value = ARGB.color(a, r, g, b);
 	}
 
 	public Color(float r, float g, float b, float a) {
@@ -80,71 +78,71 @@ public class Color {
 
 	/**
 	 * @return the red component in the range 0-255.
-	 * @see #getRGB
+	 * @see #getARGB
 	 */
 	public int getRed() {
-		return (getRGB() >> 16) & 0xff;
+		return ARGB.red(getARGB());
 	}
 
 	/**
 	 * @return the green component in the range 0-255.
-	 * @see #getRGB
+	 * @see #getARGB
 	 */
 	public int getGreen() {
-		return (getRGB() >> 8) & 0xff;
+		return ARGB.green(getARGB());
 	}
 
 	/**
 	 * @return the blue component in the range 0-255.
-	 * @see #getRGB
+	 * @see #getARGB
 	 */
 	public int getBlue() {
-		return (getRGB() >> 0) & 0xff;
+		return ARGB.blue(getARGB());
 	}
 
 	/**
 	 * @return the alpha component in the range 0-255.
-	 * @see #getRGB
+	 * @see #getARGB
 	 */
 	public int getAlpha() {
-		return (getRGB() >> 24) & 0xff;
+		return ARGB.alpha(getARGB());
 	}
 
 	/**
 	 * @return the red component in the range 0-1f.
 	 */
 	public float getRedAsFloat() {
-		return getRed() / 255f;
+		return ARGB.redFloat(getARGB());
 	}
 
 	/**
 	 * @return the green component in the range 0-1f.
 	 */
 	public float getGreenAsFloat() {
-		return getGreen() / 255f;
+		return ARGB.greenFloat(getARGB());
 	}
 
 	/**
 	 * @return the blue component in the range 0-1f.
 	 */
 	public float getBlueAsFloat() {
-		return getBlue() / 255f;
+		return ARGB.blueFloat(getARGB());
 	}
 
 	/**
 	 * @return the alpha component in the range 0-1f.
 	 */
 	public float getAlphaAsFloat() {
-		return getAlpha() / 255f;
+		return ARGB.alphaFloat(getARGB());
 	}
 
 	/**
-	 * Returns the RGB value representing this color
+	 * Returns the ARGB value representing this color
 	 * (Bits 24-31 are alpha, 16-23 are red, 8-15 are green, 0-7 are blue).
 	 *
-	 * @return the RGB value of the color
+	 * @return the ARGB value of the color
 	 */
-	public int getRGB() {
+	public int getARGB() {
 		return value;
 	}
 

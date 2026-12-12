@@ -2,8 +2,6 @@ package net.createmod.catnip.api.client.gui;
 
 import java.util.List;
 
-import net.createmod.catnip.api.client.animation.AnimationTickHolder;
-
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
 
@@ -11,6 +9,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 
 import net.createmod.catnip.api.animation.LerpedFloat;
+import net.createmod.catnip.api.client.animation.AnimationTickHolder;
 import net.createmod.catnip.api.client.gui.element.BoxElement;
 import net.createmod.catnip.api.client.gui.texture.CatnipGuiTextures;
 import net.createmod.catnip.api.client.gui.widget.BoxWidget;
@@ -138,7 +137,7 @@ public abstract class NavigatableSimiScreen extends AbstractSimiScreen {
 
 			if (backTrack.isHoveredOrFocused()) {
 				Component component = backTrackingComponent();
-				graphics.text(font, component, 41 - font.width(component) / 2, height - 16, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getRGB(), false);
+				graphics.text(font, component, 41 - font.width(component) / 2, height - 16, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getARGB(), false);
 				if (Mth.equal(arrowAnimation.getValue(), arrowAnimation.getChaseTarget())) {
 					arrowAnimation.setValue(1);
 					arrowAnimation.setValue(1);// called twice to also set the previous value to 1

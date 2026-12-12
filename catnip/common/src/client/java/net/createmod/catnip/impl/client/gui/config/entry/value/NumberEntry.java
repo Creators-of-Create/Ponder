@@ -3,22 +3,21 @@ package net.createmod.catnip.impl.client.gui.config.entry.value;
 import java.util.Locale;
 import java.util.Optional;
 
-import net.createmod.catnip.api.config.ConfigPath;
-import net.createmod.catnip.api.config.access.ConfigAccess;
-import net.createmod.catnip.api.config.attribute.ConfigAttribute;
-import net.createmod.catnip.api.config.attribute.ConfigAttribute.IntDisplay;
-import net.createmod.catnip.api.config.attribute.ConfigAttributes;
-import net.createmod.catnip.impl.client.gui.config.entry.list.ConfigEntryList;
-import net.createmod.catnip.impl.client.gui.config.entry.ValueEntry;
-import net.minecraft.client.gui.components.EditBox;
-
 import org.jspecify.annotations.Nullable;
 
 import net.createmod.catnip.api.client.gui.UIRenderHelper;
 import net.createmod.catnip.api.client.gui.element.TextStencilElement;
 import net.createmod.catnip.api.client.gui.widget.AbstractSimiWidget;
+import net.createmod.catnip.api.config.ConfigPath;
+import net.createmod.catnip.api.config.access.ConfigAccess;
+import net.createmod.catnip.api.config.attribute.ConfigAttribute;
+import net.createmod.catnip.api.config.attribute.ConfigAttribute.IntDisplay;
+import net.createmod.catnip.api.config.attribute.ConfigAttributes;
+import net.createmod.catnip.impl.client.gui.config.entry.ValueEntry;
+import net.createmod.catnip.impl.client.gui.config.entry.list.ConfigEntryList;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -34,7 +33,7 @@ public abstract class NumberEntry<T extends Number> extends ValueEntry<T> {
 		// FIXME: translation
 		MutableComponent narration = Component.literal("Edit box for " + this.name());
 		textField = new EditBox(font, 0, 0, 200, 20, narration);
-		textField.setTextColor(UIRenderHelper.COLOR_TEXT.getFirst().getRGB());
+		textField.setTextColor(UIRenderHelper.COLOR_TEXT.getFirst().getARGB());
 		textField.moveCursorToStart(false);
 		textField.setResponder(s -> {
 			try {
@@ -42,10 +41,10 @@ public abstract class NumberEntry<T extends Number> extends ValueEntry<T> {
 				if (value.validate(number).isPresent())
 					throw new IllegalArgumentException();
 
-				textField.setTextColor(UIRenderHelper.COLOR_TEXT.getFirst().getRGB());
+				textField.setTextColor(UIRenderHelper.COLOR_TEXT.getFirst().getARGB());
 				setValue(number);
 			} catch (IllegalArgumentException ignored) {
-				textField.setTextColor(AbstractSimiWidget.COLOR_FAIL.getFirst().getRGB());
+				textField.setTextColor(AbstractSimiWidget.COLOR_FAIL.getFirst().getARGB());
 			}
 		});
 

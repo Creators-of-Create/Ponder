@@ -21,12 +21,12 @@ import net.createmod.catnip.api.client.render.SuperByteBuffer;
 import net.createmod.catnip.api.client.render.SuperByteBufferBuilder;
 import net.createmod.catnip.api.client.render.SuperByteBufferCache;
 import net.createmod.catnip.api.client.render.SuperByteBufferCache.Compartment;
-import net.createmod.catnip.api.client.render.SuperRenderTypeBuffer;
 import net.createmod.catnip.api.client.render.model.BakedModelBufferer;
 import net.createmod.catnip.api.client.render.model.ShadeSeparatedResultConsumer;
 import net.createmod.catnip.api.data.Pair;
 import net.createmod.catnip.api.math.VecHelper;
 import net.createmod.catnip.api.registry.RegisteredObjectsHelper;
+import net.createmod.catnip.impl.client.outliner.DrawableOutlinePrimitives;
 import net.createmod.ponder.api.Ponder;
 import net.createmod.ponder.api.client.element.WorldSectionElement;
 import net.createmod.ponder.api.client.level.PonderLevel;
@@ -405,12 +405,16 @@ public class WorldSectionElementImpl extends AnimatedSceneElementBase implements
 		transformMS(poseStack, pt);
 		poseStack.translate(selectedBlock.getX(), selectedBlock.getY(), selectedBlock.getZ());
 
+		DrawableOutlinePrimitives primitives = new DrawableOutlinePrimitives(Vec3.ZERO, poseStack, queue);
+
 		AABBOutline aabbOutline = new AABBOutline(shape.bounds());
 		aabbOutline.getParams()
 			.lineWidth(1 / 64f)
 			.colored(0xefefef)
 			.disableLineNormals();
-		aabbOutline.render(poseStack, (SuperRenderTypeBuffer) buffer, Vec3.ZERO, pt);
+		aabbOutline.emit(primitives, pt);
+
+		primitives.submit();
 
 		poseStack.popPose();
 	}

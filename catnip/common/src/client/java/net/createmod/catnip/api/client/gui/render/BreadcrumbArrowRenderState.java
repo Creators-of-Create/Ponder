@@ -1,13 +1,12 @@
 package net.createmod.catnip.api.client.gui.render;
 
-import net.createmod.catnip.api.client.gui.UIRenderHelper;
-
 import org.joml.Matrix3x2f;
 import org.jspecify.annotations.Nullable;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import net.createmod.catnip.api.client.gui.UIRenderHelper;
 import net.createmod.catnip.api.client.render.CatnipRenderPipelines;
 import net.createmod.catnip.api.theme.Color;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -49,10 +48,10 @@ public record BreadcrumbArrowRenderState(
 
 		int indentAbs = Math.abs(indent);
 		int widthAbs = Math.abs(width);
-		int c1 = Color.mixColors(startColor, endColor, 0).getRGB();
-		int c2 = Color.mixColors(startColor, endColor, (indentAbs) / (widthAbs + 2f * indentAbs)).getRGB();
-		int c3 = Color.mixColors(startColor, endColor, (indentAbs + widthAbs) / (widthAbs + 2f * indentAbs)).getRGB();
-		int c4 = Color.mixColors(startColor, endColor, 1).getRGB();
+		int c1 = Color.mixColors(startColor, endColor, 0).getARGB();
+		int c2 = Color.mixColors(startColor, endColor, (indentAbs) / (widthAbs + 2f * indentAbs)).getARGB();
+		int c3 = Color.mixColors(startColor, endColor, (indentAbs + widthAbs) / (widthAbs + 2f * indentAbs)).getARGB();
+		int c4 = Color.mixColors(startColor, endColor, 1).getARGB();
 
 		// t1
 		this.vertex(buffer, x0, y1, c1);

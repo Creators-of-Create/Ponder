@@ -21,15 +21,19 @@ import net.createmod.catnip.api.client.render.DefaultSuperRenderTypeBuffer;
 import net.createmod.catnip.api.client.render.StitchedSprite;
 import net.createmod.catnip.api.client.render.SuperByteBufferCache;
 import net.createmod.catnip.api.client.render.SuperRenderTypeBuffer;
+import net.createmod.catnip.api.client.render.submit.CatnipFeatureRendererRegistry;
 import net.createmod.catnip.api.data.ReloadListenerRegistries;
 import net.createmod.catnip.impl.client.gui.config.AbstractConfigScreen;
 import net.createmod.catnip.impl.client.gui.element.pip.GuiBlockEntityRenderer;
 import net.createmod.catnip.impl.client.gui.element.pip.GuiBlockModelRenderer;
 import net.createmod.catnip.impl.client.gui.element.pip.GuiFluidStateRenderer;
+import net.createmod.catnip.impl.client.outliner.OutlineFeatureRenderer;
+import net.createmod.catnip.impl.client.outliner.OutlineSubmit;
 import net.createmod.catnip.impl.client.placement.PlacementClient;
 import net.createmod.catnip.impl.config.CatnipModConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.world.phys.Vec3;
 
@@ -41,6 +45,8 @@ public final class CatnipClient {
 		ModClientHooksHelper.INSTANCE.registerPictureInPictureRenderer(GuiBlockModelRenderState.class, GuiBlockModelRenderer::new);
 		ModClientHooksHelper.INSTANCE.registerPictureInPictureRenderer(GuiBlockEntityRenderState.class, GuiBlockEntityRenderer::new);
 		ModClientHooksHelper.INSTANCE.registerPictureInPictureRenderer(GuiFluidStateRenderState.class, GuiFluidStateRenderer::new);
+
+		CatnipFeatureRendererRegistry.register(OutlineSubmit.TYPE, new OutlineFeatureRenderer());
 	}
 
 	public static void init() {
@@ -51,6 +57,7 @@ public final class CatnipClient {
 		ClientTickCallback.EVENT.pre().subscribe(CatnipClient::beforeClientTick);
 		LevelRendererReloadCallback.EVENT.subscribe(CatnipClient::onRendererReload);
 		LevelRenderCallback.AFTER_TRANSLUCENT_FEATURES.subscribe(CatnipClient::onLevelRender);
+		LevelRenderCallback.COLLECT_SUBMITS.subscribe(CatnipClient::onCollectSubmits);
 		AtlasStitchedCallback.EVENT.subscribe(StitchedSprite::afterAtlasStitch);
 
 		ReloadListenerRegistries.INSTANCE.assets().register(CatnipReloadListener.ID, CatnipReloadListener.INSTANCE);
@@ -77,15 +84,22 @@ public final class CatnipClient {
 
 	public static void onLevelRender(LevelRenderer renderer, LevelRenderState state, PoseStack transforms) {
 		Vec3 cameraPos = Minecraft.getInstance().gameRenderer.getMainCamera().position();
-		float partialTicks = AnimationTickHolder.getPartialTicks();
 
 		transforms.pushPose();
 		SuperRenderTypeBuffer buffer = DefaultSuperRenderTypeBuffer.getInstance();
 
 		GhostBlocks.getInstance().renderAll(transforms, buffer, cameraPos);
-		Outliner.getInstance().renderOutlines(transforms, buffer, cameraPos, partialTicks);
 
 		buffer.draw();
+		transforms.popPose();
+	}
+
+	public static void onCollectSubmits(LevelRenderState state, PoseStack transforms, SubmitNodeCollector collector) {
+		Vec3 cameraPos = state.cameraRenderState.pos;
+		float partialTicks = AnimationTickHolder.getPartialTicks();
+
+		transforms.pushPose();
+		Outliner.getInstance().submitOutlines(cameraPos, transforms, collector, partialTicks);
 		transforms.popPose();
 	}
 

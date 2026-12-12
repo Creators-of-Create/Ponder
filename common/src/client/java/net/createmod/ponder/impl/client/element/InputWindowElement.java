@@ -129,7 +129,7 @@ public class InputWindowElement extends AnimatedOverlayElementBase {
 
 		if (hasText)
 			graphics.text(font, text, 2, (int) ((height - font.lineHeight) / 2f + 2),
-				PonderPalette.WHITE.getColorObject().scaleAlpha(fade).getRGB(), false);
+				PonderPalette.WHITE.getColorObject().scaleAlpha(fade).getARGB(), false);
 
 		if (hasIcon) {
 			poseStack.pushMatrix();

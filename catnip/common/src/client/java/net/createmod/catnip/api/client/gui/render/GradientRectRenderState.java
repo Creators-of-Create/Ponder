@@ -9,8 +9,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.createmod.catnip.api.theme.Color;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 
 public record GradientRectRenderState(
 	Matrix3x2f pose, float left, float top, float right, float bottom, Color startColor, Color endColor
@@ -22,10 +22,10 @@ public record GradientRectRenderState(
 
 	@Override
 	public void buildVertices(VertexConsumer consumer) {
-		consumer.addVertexWith2DPose(pose, right, top).setColor(startColor.getRGB());
-		consumer.addVertexWith2DPose(pose, left, top).setColor(startColor.getRGB());
-		consumer.addVertexWith2DPose(pose, left, bottom).setColor(endColor.getRGB());
-		consumer.addVertexWith2DPose(pose, right, bottom).setColor(endColor.getRGB());
+		consumer.addVertexWith2DPose(pose, right, top).setColor(startColor.getARGB());
+		consumer.addVertexWith2DPose(pose, left, top).setColor(startColor.getARGB());
+		consumer.addVertexWith2DPose(pose, left, bottom).setColor(endColor.getARGB());
+		consumer.addVertexWith2DPose(pose, right, bottom).setColor(endColor.getARGB());
 	}
 
 	@Override

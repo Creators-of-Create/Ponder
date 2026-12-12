@@ -6,10 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
-import net.createmod.catnip.api.client.gui.texture.CatnipGuiTextures;
-
-import net.minecraft.network.chat.Component;
-
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
 
@@ -20,6 +16,7 @@ import net.createmod.catnip.api.client.gui.ScreenOpener;
 import net.createmod.catnip.api.client.gui.UIRenderHelper;
 import net.createmod.catnip.api.client.gui.layout.LayoutHelper;
 import net.createmod.catnip.api.client.gui.layout.PaginationState;
+import net.createmod.catnip.api.client.gui.texture.CatnipGuiTextures;
 import net.createmod.catnip.api.client.gui.widget.BoxWidget;
 import net.createmod.catnip.api.registry.RegisteredObjectsHelper;
 import net.createmod.ponder.api.client.PonderIndex;
@@ -28,6 +25,7 @@ import net.createmod.ponder.impl.client.registration.PonderIndexExclusionHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -200,7 +198,7 @@ public class PonderIndexScreen extends AbstractPonderScreen {
 		poseStack.translate(centerX, centerY);
 
 		UIRenderHelper.streak(graphics, 0, usedArea.getX() - 10, usedArea.getY() - 20, 20, 220);
-		graphics.text(font, "Items to inspect", usedArea.getX() - 5, usedArea.getY() - 25, UIRenderHelper.COLOR_TEXT.getFirst().getRGB(), false);
+		graphics.text(font, "Items to inspect", usedArea.getX() - 5, usedArea.getY() - 25, UIRenderHelper.COLOR_TEXT.getFirst().getARGB(), false);
 
 		poseStack.popMatrix();
 
@@ -216,7 +214,7 @@ public class PonderIndexScreen extends AbstractPonderScreen {
 
 		UIRenderHelper.streak(graphics, 0, 0, 4, 14, 85);
 		UIRenderHelper.streak(graphics, 180, 0, 4, 14, 85);
-		graphics.text(font, pageString, (int) (-stringWidth / 2f), 0, UIRenderHelper.COLOR_TEXT.getFirst().getRGB(), false);
+		graphics.text(font, pageString, (int) (-stringWidth / 2f), 0, UIRenderHelper.COLOR_TEXT.getFirst().getARGB(), false);
 
 		poseStack.popMatrix();
 

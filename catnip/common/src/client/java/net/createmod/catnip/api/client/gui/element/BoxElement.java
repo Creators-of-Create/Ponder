@@ -79,9 +79,9 @@ public class BoxElement extends AbstractRenderElement {
 			width,
 			height,
 			borderOffset,
-			c1.getRGB(),
-			c2.getRGB(),
-			c3.getRGB()
+			c1.getARGB(),
+			c2.getARGB(),
+			c3.getARGB()
 		));
 	}
 }

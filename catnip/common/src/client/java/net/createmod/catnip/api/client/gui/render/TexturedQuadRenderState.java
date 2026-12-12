@@ -22,10 +22,10 @@ public record TexturedQuadRenderState(
 
 	@Override
 	public void buildVertices(VertexConsumer consumer) {
-		consumer.addVertexWith2DPose(pose, (float) left, (float) top).setUv(u1, v1).setColor(color.getRGB());
-		consumer.addVertexWith2DPose(pose, (float) left, (float) bot).setUv(u1, v2).setColor(color.getRGB());
-		consumer.addVertexWith2DPose(pose, (float) right, (float) bot).setUv(u2, v2).setColor(color.getRGB());
-		consumer.addVertexWith2DPose(pose, (float) right, (float) top).setUv(u2, v1).setColor(color.getRGB());
+		consumer.addVertexWith2DPose(pose, (float) left, (float) top).setUv(u1, v1).setColor(color.getARGB());
+		consumer.addVertexWith2DPose(pose, (float) left, (float) bot).setUv(u1, v2).setColor(color.getARGB());
+		consumer.addVertexWith2DPose(pose, (float) right, (float) bot).setUv(u2, v2).setColor(color.getARGB());
+		consumer.addVertexWith2DPose(pose, (float) right, (float) top).setUv(u2, v1).setColor(color.getARGB());
 	}
 
 	@Override

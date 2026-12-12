@@ -7,8 +7,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
 import net.createmod.catnip.api.client.gui.UIRenderHelper;
+import net.createmod.catnip.api.client.render.CatnipRenderTypes;
 import net.createmod.catnip.api.client.render.DefaultSuperRenderTypeBuffer;
-import net.createmod.catnip.api.client.render.PonderRenderTypes;
 import net.createmod.catnip.api.client.render.SuperRenderTypeBuffer;
 import net.createmod.catnip.api.theme.Color;
 import net.createmod.ponder.api.client.scene.PonderScene;
@@ -77,11 +77,11 @@ public class PonderSceneRenderer extends PictureInPictureRenderer<PonderSceneRen
 				if (flash > 0) {
 					poseStack.pushPose();
 					poseStack.scale(1, .5f + flash * .75f, 1);
-					fillGradient(poseStack, 0, -1, -scene.getBasePlateSize(), 0, new Color(0x00_c6ffc9).getRGB(), new Color(0xaa_c6ffc9).scaleAlpha(alpha).getRGB());
+					fillGradient(poseStack, 0, -1, -scene.getBasePlateSize(), 0, new Color(0x00_c6ffc9).getARGB(), new Color(0xaa_c6ffc9).scaleAlpha(alpha).getARGB());
 					poseStack.popPose();
 				}
 				poseStack.translate(0, 0, 2 / 1024f);
-				fillGradient(poseStack, 0, 0, -scene.getBasePlateSize(), 4, new Color(0x66_000000).getRGB(), new Color(0x00_000000).getRGB());
+				fillGradient(poseStack, 0, 0, -scene.getBasePlateSize(), 4, new Color(0x66_000000).getARGB(), new Color(0x00_000000).getARGB());
 				poseStack.popPose();
 				poseStack.mulPose(Axis.YP.rotationDegrees(-90));
 			}
@@ -149,7 +149,7 @@ public class PonderSceneRenderer extends PictureInPictureRenderer<PonderSceneRen
 		int col1,
 		int col2
 	) {
-		VertexConsumer buffer = bufferSource.getBuffer(PonderRenderTypes.gui());
+		VertexConsumer buffer = bufferSource.getBuffer(CatnipRenderTypes.gui());
 		Matrix4f pose = poseStack.last().pose();
 		buffer.addVertex(pose, x0, y0, 0).setColor(col1);
 		buffer.addVertex(pose, x0, y1, 0).setColor(col2);

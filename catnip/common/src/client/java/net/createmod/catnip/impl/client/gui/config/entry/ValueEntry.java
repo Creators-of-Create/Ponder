@@ -3,35 +3,33 @@ package net.createmod.catnip.impl.client.gui.config.entry;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+import org.jspecify.annotations.Nullable;
+
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.createmod.catnip.api.animation.LerpedFloat;
 import net.createmod.catnip.api.animation.LerpedFloat.Chaser;
 import net.createmod.catnip.api.client.gui.UIRenderHelper;
+import net.createmod.catnip.api.client.gui.element.DelegatedStencilElement;
 import net.createmod.catnip.api.client.gui.texture.CatnipGuiTextures;
+import net.createmod.catnip.api.client.gui.widget.BoxWidget;
 import net.createmod.catnip.api.config.ConfigPath;
 import net.createmod.catnip.api.config.access.ConfigAccess;
 import net.createmod.catnip.api.config.attribute.ConfigAttribute;
 import net.createmod.catnip.api.config.attribute.ConfigAttribute.Units;
 import net.createmod.catnip.api.config.attribute.ConfigAttributes;
 import net.createmod.catnip.api.theme.Color;
+import net.createmod.catnip.impl.client.gui.config.AbstractConfigScreen;
 import net.createmod.catnip.impl.client.gui.config.entry.list.ConfigEntryList;
-
 import net.createmod.catnip.impl.client.gui.config.entry.value.BooleanEntry;
 import net.createmod.catnip.impl.client.gui.config.entry.value.EnumEntry;
 import net.createmod.catnip.impl.client.gui.config.entry.value.NumberEntry;
 import net.createmod.catnip.impl.client.gui.config.entry.value.StringEntry;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-
-import com.mojang.blaze3d.platform.InputConstants;
-
-import net.createmod.catnip.impl.client.gui.config.AbstractConfigScreen;
-import net.createmod.catnip.api.client.gui.element.DelegatedStencilElement;
-import net.createmod.catnip.api.client.gui.widget.BoxWidget;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.input.MouseButtonEvent;
-
-import org.jspecify.annotations.Nullable;
 
 public abstract class ValueEntry<T> extends ConfigEntryList.Entry {
 	protected static final int resetWidth = 28; // including 6px offset on either side
@@ -115,7 +113,7 @@ public abstract class ValueEntry<T> extends ConfigEntryList.Entry {
 		if (this.unit != null) {
 			Font font = this.list.screen.getFont();
 			int unitWidth = font.width(this.unit);
-			graphics.text(font, this.unit, getX() + getLabelWidth(getWidth()) - unitWidth - 5, getY() + getHeight() / 2 + 2, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getRGB());
+			graphics.text(font, this.unit, getX() + getLabelWidth(getWidth()) - unitWidth - 5, getY() + getHeight() / 2 + 2, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getARGB());
 		}
 
 		this.resetButton.setX(getX() + getWidth() - resetWidth + 6);

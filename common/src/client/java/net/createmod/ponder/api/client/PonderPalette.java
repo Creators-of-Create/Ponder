@@ -27,7 +27,7 @@ public enum PonderPalette {
 	}
 
 	public int getColor() {
-		return color.getRGB();
+		return color.getARGB();
 	}
 
 	public Color getColorObject() {

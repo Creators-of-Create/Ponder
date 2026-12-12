@@ -10,42 +10,38 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-import net.createmod.catnip.api.client.gui.texture.CatnipGuiTextures;
-import net.createmod.catnip.api.client.network.ClientNetworkHelper;
-import net.createmod.catnip.impl.client.gui.config.entry.list.ConfigEntryList;
-import net.createmod.catnip.impl.client.gui.config.entry.list.ConfigEntryList.Entry;
-import net.createmod.catnip.impl.config.ConfigHelper;
-import net.createmod.catnip.api.config.ConfigId;
-import net.createmod.catnip.api.config.ConfigPath;
-import net.createmod.catnip.api.config.ConfigSide;
-import net.createmod.catnip.api.config.ConfigValueId;
-import net.createmod.catnip.api.config.access.ConfigAccess;
-
-import net.createmod.catnip.api.config.attribute.ConfigAttribute;
-import net.createmod.catnip.api.config.attribute.ConfigAttributes;
-import net.createmod.catnip.impl.config.ConfigHelper.FoundElement;
-import net.createmod.catnip.impl.config.ConfigHelper.FoundElement.Value;
-import net.minecraft.client.gui.components.EditBox;
-
 import org.jspecify.annotations.Nullable;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
-import net.createmod.catnip.impl.client.gui.config.entry.ValueEntry;
 import net.createmod.catnip.api.client.gui.ConfirmationScreen;
 import net.createmod.catnip.api.client.gui.ConfirmationScreen.Response;
 import net.createmod.catnip.api.client.gui.ScreenOpener;
 import net.createmod.catnip.api.client.gui.UIRenderHelper;
 import net.createmod.catnip.api.client.gui.element.DelegatedStencilElement;
+import net.createmod.catnip.api.client.gui.texture.CatnipGuiTextures;
 import net.createmod.catnip.api.client.gui.widget.AbstractSimiWidget;
 import net.createmod.catnip.api.client.gui.widget.BoxWidget;
 import net.createmod.catnip.api.client.lang.FontHelper;
 import net.createmod.catnip.api.client.lang.FontHelper.Palette;
+import net.createmod.catnip.api.client.network.ClientNetworkHelper;
+import net.createmod.catnip.api.config.ConfigId;
+import net.createmod.catnip.api.config.ConfigPath;
+import net.createmod.catnip.api.config.ConfigSide;
+import net.createmod.catnip.api.config.ConfigValueId;
+import net.createmod.catnip.api.config.access.ConfigAccess;
+import net.createmod.catnip.api.config.attribute.ConfigAttribute;
+import net.createmod.catnip.api.config.attribute.ConfigAttributes;
 import net.createmod.catnip.api.data.Couple;
 import net.createmod.catnip.api.theme.Color;
+import net.createmod.catnip.impl.client.gui.config.entry.ValueEntry;
+import net.createmod.catnip.impl.client.gui.config.entry.list.ConfigEntryList;
+import net.createmod.catnip.impl.config.ConfigHelper;
+import net.createmod.catnip.impl.config.ConfigHelper.FoundElement;
 import net.createmod.catnip.impl.config.packet.ServerboundSetConfigValuesPacket;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -356,7 +352,7 @@ public class ConfigScreen extends ModConfigScreen {
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		super.extractRenderState(graphics, mouseX, mouseY, a);
 		int x = width / 2;
-		graphics.centeredText(minecraft.font, this.createBreadcrumbs(), x, 15, UIRenderHelper.COLOR_TEXT.getFirst().getRGB());
+		graphics.centeredText(minecraft.font, this.createBreadcrumbs(), x, 15, UIRenderHelper.COLOR_TEXT.getFirst().getARGB());
 	}
 
 	private String createBreadcrumbs() {

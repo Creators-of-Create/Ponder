@@ -81,7 +81,7 @@ public class DefaultSuperRenderTypeBuffer implements SuperRenderTypeBuffer {
 			put(map, RenderTypes.waterMask());
 
 			//extras
-			put(map, PonderRenderTypes.outlineSolid());
+			put(map, CatnipRenderTypes.outlineSolid());
 		});
 		private final BufferSource bufferSource = MultiBufferSource.immediateWithBuffers(fixedBuffers, new ByteBufferBuilder(256));
 

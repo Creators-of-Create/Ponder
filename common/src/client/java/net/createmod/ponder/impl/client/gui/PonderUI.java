@@ -10,8 +10,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import net.createmod.ponder.impl.client.PonderClientConfig;
-
 import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fStack;
 import org.joml.Vector3f;
@@ -52,6 +50,7 @@ import net.createmod.ponder.api.client.registration.StoryBoardEntry.SceneOrderin
 import net.createmod.ponder.api.client.registration.StoryBoardEntry.SceneOrderingType;
 import net.createmod.ponder.api.client.scene.PonderScene;
 import net.createmod.ponder.api.client.scene.PonderScene.SceneTransform;
+import net.createmod.ponder.impl.client.PonderClientConfig;
 import net.createmod.ponder.impl.client.element.TextWindowElement;
 import net.createmod.ponder.impl.client.gui.element.PonderButton;
 import net.createmod.ponder.impl.client.gui.element.PonderProgressBar;
@@ -634,7 +633,7 @@ public class PonderUI extends AbstractPonderScreen {
 		for (GuiEventListener child : children())
 			noWidgetsHovered &= !child.isMouseOver(mouseX, mouseY);
 
-		int tooltipColor = UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getRGB();
+		int tooltipColor = UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getARGB();
 		renderSceneInformation(graphics, fade, indexDiff, activeScene, tooltipColor);
 
 		Matrix3x2fStack ms = graphics.pose();
@@ -760,7 +759,7 @@ public class PonderUI extends AbstractPonderScreen {
 
 				String tagName = tag
 					.getTitle();
-				graphics.text(font, tagName, 3, 8, UIRenderHelper.COLOR_TEXT_ACCENT.getFirst().getRGB(), false);
+				graphics.text(font, tagName, 3, 8, UIRenderHelper.COLOR_TEXT_ACCENT.getFirst().getARGB(), false);
 
 				RenderSystem.disableScissorForRenderTypeDraws();
 
@@ -805,8 +804,8 @@ public class PonderUI extends AbstractPonderScreen {
 		int boxWidth = (Math.max(font.width(nextScene.getTitle()), font.width(nextUpComponent)) + 5);
 		renderSpeechBox(graphics, 0, 0, boxWidth, 20, right.isHoveredOrFocused(), Pointing.DOWN, false);
 		poseStack.translate(0, -29);
-		graphics.centeredText(font, nextUpComponent, 0, 0, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getRGB());
-		graphics.centeredText(font, nextScene.getTitle(), 0, 10, UIRenderHelper.COLOR_TEXT.getFirst().getRGB());
+		graphics.centeredText(font, nextUpComponent, 0, 0, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getARGB());
+		graphics.centeredText(font, nextScene.getTitle(), 0, 10, UIRenderHelper.COLOR_TEXT.getFirst().getARGB());
 		poseStack.popMatrix();
 	}
 
@@ -885,7 +884,7 @@ public class PonderUI extends AbstractPonderScreen {
 			ClientFontHelper.drawSplitString(graphics, font, title, 0, 0, maxTitleWidth, UIRenderHelper.COLOR_TEXT
 				.getFirst()
 				.scaleAlphaForText(fade)
-				.getRGB());
+				.getARGB());
 
 			poseStack.popMatrix();
 			return;
@@ -899,7 +898,7 @@ public class PonderUI extends AbstractPonderScreen {
 		ClientFontHelper.drawSplitString(graphics, font, otherTitle, 0, 0, maxTitleWidth, UIRenderHelper.COLOR_TEXT
 			.getFirst()
 			.scaleAlphaForText(absoluteIndexDiff)
-			.getRGB()
+			.getARGB()
 		);
 		poseStack.popMatrix();
 
@@ -908,7 +907,7 @@ public class PonderUI extends AbstractPonderScreen {
 		ClientFontHelper.drawSplitString(graphics, font, title, 0, 0, maxTitleWidth, UIRenderHelper.COLOR_TEXT
 			.getFirst()
 			.scaleAlphaForText(1 - absoluteIndexDiff)
-			.getRGB()
+			.getARGB()
 		);
 		poseStack.popMatrix();
 	}

@@ -138,7 +138,7 @@ public class LangBuilder {
 	 * Applies the color to all added components
 	 */
 	public LangBuilder color(Color color) {
-		return this.color(color.getRGB());
+		return this.color(color.getARGB());
 	}
 
 	//

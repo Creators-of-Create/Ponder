@@ -1,11 +1,9 @@
 package net.createmod.catnip.impl.client.gui.config;
 
-import net.createmod.catnip.api.config.ConfigId;
-import net.createmod.catnip.api.config.ConfigSide;
-import net.createmod.catnip.api.config.access.ConfigAccess;
-
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.world.level.block.Blocks;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 import org.jspecify.annotations.Nullable;
 
@@ -20,17 +18,16 @@ import net.createmod.catnip.api.client.gui.widget.AbstractSimiWidget;
 import net.createmod.catnip.api.client.gui.widget.BoxWidget;
 import net.createmod.catnip.api.client.lang.FontHelper;
 import net.createmod.catnip.api.client.lang.FontHelper.Palette;
+import net.createmod.catnip.api.config.ConfigId;
+import net.createmod.catnip.api.config.ConfigSide;
+import net.createmod.catnip.api.config.access.ConfigAccess;
 import net.createmod.catnip.api.platform.services.PlatformHelper;
 import net.createmod.catnip.api.theme.Color;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
-
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import net.minecraft.network.chat.MutableComponent;
 
 /// The root config screen, before a config has been selected.
 /// Provides access to the client, common, and server configs, if present.
@@ -125,7 +122,7 @@ public class RootConfigScreen extends ModConfigScreen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		super.extractRenderState(graphics, mouseX, mouseY, a);
-		graphics.centeredText(font, Component.translatable("catnip.ui.other_mods_config_title"), width / 2, height / 2 - 105, UIRenderHelper.COLOR_TEXT_STRONG_ACCENT.getFirst().getRGB());
+		graphics.centeredText(font, Component.translatable("catnip.ui.other_mods_config_title"), width / 2, height / 2 - 105, UIRenderHelper.COLOR_TEXT_STRONG_ACCENT.getFirst().getARGB());
 	}
 
 	private void linkTo(@Nullable Screen screen) {

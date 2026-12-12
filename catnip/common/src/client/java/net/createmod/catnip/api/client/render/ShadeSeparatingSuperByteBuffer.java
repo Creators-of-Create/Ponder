@@ -191,7 +191,7 @@ public class ShadeSeparatingSuperByteBuffer implements SuperByteBuffer {
 	}
 
 	public SuperByteBuffer color(Color c) {
-		return color(c.getRGB());
+		return color(c.getARGB());
 	}
 
 	public SuperByteBuffer disableDiffuse() {

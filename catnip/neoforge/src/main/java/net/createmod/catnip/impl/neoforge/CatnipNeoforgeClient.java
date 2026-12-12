@@ -9,8 +9,8 @@ import net.createmod.catnip.api.client.event.ClientTickCallback;
 import net.createmod.catnip.api.client.event.LevelRenderCallback;
 import net.createmod.catnip.impl.client.CatnipClient;
 import net.createmod.catnip.impl.neoforge.service.NeoForgeClientHooksHelper;
-import net.createmod.catnip.impl.neoforge.service.NeoForgeRenderPipelineRegistry;
 import net.createmod.catnip.impl.neoforge.service.NeoForgeHudElements;
+import net.createmod.catnip.impl.neoforge.service.NeoForgeRenderPipelineRegistry;
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 
 import net.neoforged.api.distmarker.Dist;
@@ -24,6 +24,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
 
 @Mod(value = Catnip.ID, dist = Dist.CLIENT)
@@ -82,8 +83,15 @@ public final class CatnipNeoforgeClient {
 		}
 
 		@SubscribeEvent
+		public static void submitCustomGeometry(SubmitCustomGeometryEvent event) {
+			LevelRenderCallback.COLLECT_SUBMITS.invoker().collectSubmits(
+				event.getLevelRenderState(), event.getPoseStack(), event.getSubmitNodeCollector()
+			);
+		}
+
+		@SubscribeEvent
 		public static void onRenderLevel(RenderLevelStageEvent.AfterTranslucentFeatures event) {
-			LevelRenderCallback.AFTER_TRANSLUCENT_FEATURES.invoker().onRender(
+			LevelRenderCallback.AFTER_TRANSLUCENT_FEATURES.invoker().afterTranslucentFeatures(
 				event.getLevelRenderer(), event.getLevelRenderState(), event.getPoseStack()
 			);
 		}

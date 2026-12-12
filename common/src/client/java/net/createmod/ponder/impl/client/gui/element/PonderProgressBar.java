@@ -173,7 +173,7 @@ public class PonderProgressBar extends AbstractSimiWidget {
 				offset = 4;
 			}
 			graphics.text(font, Component.literal(text)
-				.withStyle(ChatFormatting.BOLD), keyframePos + offset, 10, endColor.getRGB(), false);
+				.withStyle(ChatFormatting.BOLD), keyframePos + offset, 10, endColor.getARGB(), false);
 			poseStack.popMatrix();
 		}
 

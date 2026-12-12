@@ -43,10 +43,10 @@ public record RadialSectorRenderState(
 	public void buildVertices(VertexConsumer consumer) {
 		for (int i = 0; i < innerPoints.size(); i++) {
 			Vec2 point = outerPoints.get(i);
-			consumer.addVertexWith2DPose(pose, point.x, point.y).setColor(outerColor.getRGB());
+			consumer.addVertexWith2DPose(pose, point.x, point.y).setColor(outerColor.getARGB());
 
 			point = innerPoints.get(i);
-			consumer.addVertexWith2DPose(pose, point.x, point.y).setColor(innerColor.getRGB());
+			consumer.addVertexWith2DPose(pose, point.x, point.y).setColor(innerColor.getARGB());
 		}
 	}
 

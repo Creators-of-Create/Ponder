@@ -10,7 +10,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.api.client.outliner.LineOutline.EndChasingLineOutline;
 import net.createmod.catnip.api.client.outliner.Outline.OutlineParams;
-import net.createmod.catnip.api.client.render.SuperRenderTypeBuffer;
+import net.createmod.catnip.impl.client.outliner.DrawableOutlinePrimitives;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -19,10 +20,10 @@ import net.minecraft.world.phys.Vec3;
 
 public class Outliner {
 	// Singleton
-	private static final Outliner instance = new Outliner();
+	private static final Outliner INSTANCE = new Outliner();
 
 	public static Outliner getInstance() {
-		return instance;
+		return INSTANCE;
 	}
 
 	//
@@ -157,8 +158,10 @@ public class Outliner {
 		}
 	}
 
-	public void renderOutlines(PoseStack ms, SuperRenderTypeBuffer buffer, Vec3 camera, float pt) {
-		outlines.forEach((key, entry) -> {
+	public void submitOutlines(Vec3 camera, PoseStack ms, SubmitNodeCollector collector, float pt) {
+		DrawableOutlinePrimitives primitives = new DrawableOutlinePrimitives(camera, ms, collector);
+
+		for (OutlineEntry entry : outlines.values()) {
 			Outline outline = entry.getOutline();
 			OutlineParams params = outline.getParams();
 			params.alpha = 1;
@@ -171,10 +174,13 @@ public class Outliner {
 
 				params.alpha = alpha * alpha * alpha;
 				if (params.alpha < 1 / 8f)
-					return;
+					continue;
 			}
-			outline.render(ms, buffer, camera, pt);
-		});
+
+			outline.emit(primitives, pt);
+		}
+
+		primitives.submit();
 	}
 
 	public static class OutlineEntry {

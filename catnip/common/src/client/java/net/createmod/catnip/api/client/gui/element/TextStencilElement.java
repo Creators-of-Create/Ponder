@@ -56,7 +56,7 @@ public class TextStencilElement extends DelegatedStencilElement {
 		if (centerVertically)
 			y = height / 2f - (font.lineHeight - 1) / 2f;
 
-		graphics.text(font, component, Math.round(x), Math.round(y), Color.BLACK.getRGB(), false);
+		graphics.text(font, component, Math.round(x), Math.round(y), Color.BLACK.getARGB(), false);
 		//graphics.flush(); TODO - Is there an replacement?
 	}
 

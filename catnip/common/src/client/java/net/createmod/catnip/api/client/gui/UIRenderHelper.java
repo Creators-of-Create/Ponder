@@ -19,6 +19,7 @@ import net.createmod.catnip.impl.client.mixin.GuiGraphicsExtractorAccessor;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
+import net.minecraft.client.renderer.state.gui.ColoredRectangleRenderState;
 import net.minecraft.util.Mth;
 
 public class UIRenderHelper {
@@ -72,9 +73,9 @@ public class UIRenderHelper {
 	private static void streak(GuiGraphicsExtractor graphics, int width, int height, Color c1, Color c2, Color c3, Color c4) {
 		double split1 = .5;
 		double split2 = .75;
-		graphics.fillGradient(-width, 0, width, (int) (split1 * height), c1.getRGB(), c2.getRGB());
-		graphics.fillGradient(-width, (int) (split1 * height), width, (int) (split2 * height), c2.getRGB(), c3.getRGB());
-		graphics.fillGradient(-width, (int) (split2 * height), width, height, c3.getRGB(), c4.getRGB());
+		graphics.fillGradient(-width, 0, width, (int) (split1 * height), c1.getARGB(), c2.getARGB());
+		graphics.fillGradient(-width, (int) (split1 * height), width, (int) (split2 * height), c2.getARGB(), c3.getARGB());
+		graphics.fillGradient(-width, (int) (split2 * height), width, height, c3.getARGB(), c4.getARGB());
 	}
 
 	/**

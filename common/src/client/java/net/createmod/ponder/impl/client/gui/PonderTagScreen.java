@@ -171,12 +171,12 @@ public class PonderTagScreen extends AbstractPonderScreen {
 			.withBounds(30, 30)
 			.submit(graphics);
 
-		graphics.text(font, Ponder.lang().translate(AbstractPonderScreen.PONDERING_TAG).component(), x, y - 6, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getRGB(), false);
+		graphics.text(font, Ponder.lang().translate(AbstractPonderScreen.PONDERING_TAG).component(), x, y - 6, UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getARGB(), false);
 		y += 8;
 		x += 0;
 		poseStack.pushMatrix();
 		poseStack.translate(x, y);
-		graphics.text(font, title, 0, 0, UIRenderHelper.COLOR_TEXT.getFirst().getRGB(), false);
+		graphics.text(font, title, 0, 0, UIRenderHelper.COLOR_TEXT.getFirst().getARGB(), false);
 		poseStack.popMatrix();
 
 		poseStack.pushMatrix();
@@ -202,7 +202,7 @@ public class PonderTagScreen extends AbstractPonderScreen {
 			.withBounds(w + 6, h + 6)
 			.submit(graphics);
 
-		ClientFontHelper.drawSplitString(graphics, font, desc, x, y, w, UIRenderHelper.COLOR_TEXT.getFirst().getRGB());
+		ClientFontHelper.drawSplitString(graphics, font, desc, x, y, w, UIRenderHelper.COLOR_TEXT.getFirst().getARGB());
 		poseStack.popMatrix();
 
 		if (!hoveredItem.isEmpty()) {
@@ -231,7 +231,7 @@ public class PonderTagScreen extends AbstractPonderScreen {
 			.submit(graphics);
 
 //		UIRenderHelper.streak(0, itemArea.getX() - 10, itemArea.getY() - 20, 20, 180, 0x101010);
-		graphics.centeredText(font, relatedTitle, 0, itemArea.getY() - 20, UIRenderHelper.COLOR_TEXT.getFirst().getRGB());
+		graphics.centeredText(font, relatedTitle, 0, itemArea.getY() - 20, UIRenderHelper.COLOR_TEXT.getFirst().getARGB());
 
 		UIRenderHelper.streak(graphics, 0, 0, 0, itemArea.getHeight() + 10, itemArea.getWidth() / 2 + 75);
 		UIRenderHelper.streak(graphics, 180, 0, 0, itemArea.getHeight() + 10, itemArea.getWidth() / 2 + 75);

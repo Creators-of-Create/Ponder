@@ -5,32 +5,17 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-import org.joml.Vector3f;
-import org.joml.Vector4f;
-
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-
 import net.createmod.catnip.api.client.render.BindableTexture;
-import net.createmod.catnip.api.client.render.PonderRenderTypes;
-import net.createmod.catnip.api.client.render.SuperRenderTypeBuffer;
 import net.createmod.catnip.api.data.Iterate;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class BlockClusterOutline extends Outline {
 	private final Cluster cluster;
-
-	protected final Vector3f pos0Temp = new Vector3f();
-	protected final Vector3f pos1Temp = new Vector3f();
-	protected final Vector3f pos2Temp = new Vector3f();
-	protected final Vector3f pos3Temp = new Vector3f();
-	protected final Vector3f normalTemp = new Vector3f();
-	protected final Vector3f originTemp = new Vector3f();
 
 	public BlockClusterOutline(Iterable<BlockPos> positions) {
 		cluster = new Cluster();
@@ -38,145 +23,46 @@ public class BlockClusterOutline extends Outline {
 	}
 
 	@Override
-	public void render(PoseStack ms, SuperRenderTypeBuffer buffer, Vec3 camera, float pt) {
-		params.loadColor(colorTemp);
-		Vector4f color = colorTemp;
-		int lightmap = params.lightmap;
-		boolean disableLineNormals = params.disableLineNormals;
-
-		renderFaces(ms, buffer, camera, pt, color, lightmap);
-		renderEdges(ms, buffer, camera, pt, color, lightmap, disableLineNormals);
-	}
-
-	protected void renderFaces(PoseStack ms, SuperRenderTypeBuffer buffer, Vec3 camera, float pt, Vector4f color, int lightmap) {
-		BindableTexture faceTexture = params.faceTexture;
-		if (faceTexture == null)
-			return;
+	public void emit(OutlinePrimitives primitives, float partialTick) {
 		if (cluster.isEmpty())
 			return;
 
-		ms.pushPose();
-		ms.translate(cluster.anchor.getX() - camera.x, cluster.anchor.getY() - camera.y,
-			cluster.anchor.getZ() - camera.z);
+		OutlineStyle style = params.getStyle();
+		emitFaces(primitives, style);
+		emitEdges(primitives, style);
+	}
 
-		PoseStack.Pose pose = ms.last();
-		RenderType renderType = PonderRenderTypes.outlineTranslucent(faceTexture.getId(), true);
-		VertexConsumer consumer = buffer.getLateBuffer(renderType);
+	protected void emitFaces(OutlinePrimitives primitives, OutlineStyle style) {
+		BindableTexture faceTexture = params.faceTexture;
+		if (faceTexture == null)
+			return;
 
 		cluster.visibleFaces.forEach((face, axisDirection) -> {
 			Direction direction = Direction.get(axisDirection, face.axis);
 			BlockPos pos = face.pos;
 			if (axisDirection == AxisDirection.POSITIVE)
 				pos = pos.relative(direction.getOpposite());
-			bufferBlockFace(pose, consumer, pos, direction, color, lightmap);
-		});
 
-		ms.popPose();
+			AABB aabb = new AABB(cluster.anchor.offset(pos))
+				.move(direction.getStepX() / 128D, direction.getStepY() / 128D, direction.getStepZ() / 128D);
+			primitives.addBoxFace(aabb, direction, faceTexture.getId(), true, style, 1);
+		});
 	}
 
-	protected void renderEdges(PoseStack ms, SuperRenderTypeBuffer buffer, Vec3 camera, float pt, Vector4f color, int lightmap, boolean disableNormals) {
-		float lineWidth = params.getLineWidth();
-		if (lineWidth == 0)
+	protected void emitEdges(OutlinePrimitives primitives, OutlineStyle style) {
+		if (!style.hasLines())
 			return;
-		if (cluster.isEmpty())
-			return;
-
-		ms.pushPose();
-		ms.translate(cluster.anchor.getX() - camera.x, cluster.anchor.getY() - camera.y,
-			cluster.anchor.getZ() - camera.z);
-
-		PoseStack.Pose pose = ms.last();
-		VertexConsumer consumer = buffer.getBuffer(PonderRenderTypes.outlineSolid());
 
 		cluster.visibleEdges.forEach(edge -> {
 			BlockPos pos = edge.pos;
-			Vector3f origin = originTemp;
-			origin.set(pos.getX(), pos.getY(), pos.getZ());
 			Direction direction = Direction.get(AxisDirection.POSITIVE, edge.axis);
-			bufferCuboidLine(pose, consumer, origin, direction, 1, lineWidth, color, lightmap, disableNormals);
+
+			Vec3 origin = new Vec3(cluster.anchor.offset(pos));
+			primitives.addLine(origin, origin.add(direction.getStepX(), direction.getStepY(), direction.getStepZ()), style);
 		});
-
-		ms.popPose();
-	}
-
-	public static void loadFaceData(Direction face, Vector3f pos0, Vector3f pos1, Vector3f pos2, Vector3f pos3, Vector3f normal) {
-		switch (face) {
-			case DOWN -> {
-				// 0 1 2 3
-				pos0.set(0, 0, 1);
-				pos1.set(0, 0, 0);
-				pos2.set(1, 0, 0);
-				pos3.set(1, 0, 1);
-				normal.set(0, -1, 0);
-			}
-			case UP -> {
-				// 4 5 6 7
-				pos0.set(0, 1, 0);
-				pos1.set(0, 1, 1);
-				pos2.set(1, 1, 1);
-				pos3.set(1, 1, 0);
-				normal.set(0, 1, 0);
-			}
-			case NORTH -> {
-				// 7 2 1 4
-				pos0.set(1, 1, 0);
-				pos1.set(1, 0, 0);
-				pos2.set(0, 0, 0);
-				pos3.set(0, 1, 0);
-				normal.set(0, 0, -1);
-			}
-			case SOUTH -> {
-				// 5 0 3 6
-				pos0.set(0, 1, 1);
-				pos1.set(0, 0, 1);
-				pos2.set(1, 0, 1);
-				pos3.set(1, 1, 1);
-				normal.set(0, 0, 1);
-			}
-			case WEST -> {
-				// 4 1 0 5
-				pos0.set(0, 1, 0);
-				pos1.set(0, 0, 0);
-				pos2.set(0, 0, 1);
-				pos3.set(0, 1, 1);
-				normal.set(-1, 0, 0);
-			}
-			case EAST -> {
-				// 6 3 2 7
-				pos0.set(1, 1, 1);
-				pos1.set(1, 0, 1);
-				pos2.set(1, 0, 0);
-				pos3.set(1, 1, 0);
-				normal.set(1, 0, 0);
-			}
-		}
-	}
-
-	public static void addPos(float x, float y, float z, Vector3f pos0, Vector3f pos1, Vector3f pos2, Vector3f pos3) {
-		pos0.add(x, y, z);
-		pos1.add(x, y, z);
-		pos2.add(x, y, z);
-		pos3.add(x, y, z);
-	}
-
-	protected void bufferBlockFace(PoseStack.Pose pose, VertexConsumer consumer, BlockPos pos, Direction face, Vector4f color, int lightmap) {
-		Vector3f pos0 = pos0Temp;
-		Vector3f pos1 = pos1Temp;
-		Vector3f pos2 = pos2Temp;
-		Vector3f pos3 = pos3Temp;
-		Vector3f normal = normalTemp;
-
-		loadFaceData(face, pos0, pos1, pos2, pos3, normal);
-		addPos(pos.getX() + face.getStepX() / 128f,
-			pos.getY() + face.getStepY() / 128f,
-			pos.getZ() + face.getStepZ() / 128f,
-			pos0, pos1, pos2, pos3);
-
-		bufferQuad(pose, consumer, pos0, pos1, pos2, pos3, color, lightmap, normal);
 	}
 
 	private static class Cluster {
-
 		private BlockPos anchor;
 		private final Map<MergeEntry, AxisDirection> visibleFaces;
 		private final Set<MergeEntry> visibleEdges;
@@ -240,7 +126,6 @@ public class BlockClusterOutline extends Outline {
 	}
 
 	private static class MergeEntry {
-
 		private final Axis axis;
 		private final BlockPos pos;
 

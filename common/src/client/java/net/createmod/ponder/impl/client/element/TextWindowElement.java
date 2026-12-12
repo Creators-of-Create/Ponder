@@ -177,13 +177,13 @@ public class TextWindowElement extends AnimatedOverlayElementBase {
 			poseStack.translate(sceneToScreen.x, 0);
 			double lineTarget = (targetX - sceneToScreen.x) * fade;
 			poseStack.scale((float) lineTarget, 1);
-			graphics.fillGradient(0, 0, 1, 1, brighter.getRGB(), brighter.getRGB());
-			graphics.fillGradient(0, 1, 1, 2, c1.getRGB(), c2.getRGB());
+			graphics.fillGradient(0, 0, 1, 1, brighter.getARGB(), brighter.getARGB());
+			graphics.fillGradient(0, 1, 1, 2, c1.getARGB(), c2.getARGB());
 			poseStack.popMatrix();
 		}
 
 		for (int i = 0; i < lines.size(); i++) {
-			graphics.text(screen.getFont(), lines.get(i).getString(), (int) (targetX - 10), 3 + 9 * i, brighter.scaleAlphaForText(fade).getRGB(), false);
+			graphics.text(screen.getFont(), lines.get(i).getString(), (int) (targetX - 10), 3 + 9 * i, brighter.scaleAlphaForText(fade).getARGB(), false);
 		}
 		poseStack.popMatrix();
 	}
