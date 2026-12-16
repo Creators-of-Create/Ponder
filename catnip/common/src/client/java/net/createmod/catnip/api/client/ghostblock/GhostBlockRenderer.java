@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.createmod.catnip.api.client.render.SuperRenderTypeBuffer;
-import net.createmod.catnip.api.client.render.model.BakedModelBufferer;
+import net.createmod.catnip.api.client.render.model.BlockStateModelBufferer;
 import net.createmod.catnip.impl.client.placement.PlacementClient;
 import net.createmod.catnip.impl.client.render.ColoringVertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -38,7 +38,7 @@ public abstract class GhostBlockRenderer {
 
 			ms.pushPose();
 			ms.translate(pos.getX() - camera.x, pos.getY() - camera.y, pos.getZ() - camera.z);
-			BakedModelBufferer.bufferModel(model, pos, BlockAndTintGetter.EMPTY, state, ms, (layer, shade) -> buffer.getEarlyBuffer(layer));
+			BlockStateModelBufferer.bufferModel(model, pos, BlockAndTintGetter.EMPTY, state, ms, (layer, shade) -> buffer.getEarlyBuffer(layer));
 			ms.popPose();
 		}
 	}
@@ -58,7 +58,7 @@ public abstract class GhostBlockRenderer {
 			ms.translate(.5, .5, .5);
 			ms.scale(.85f, .85f, .85f);
 			ms.translate(-.5, -.5, -.5);
-			BakedModelBufferer.bufferModel(model, pos, BlockAndTintGetter.EMPTY, state, ms, (_, _) -> vb);
+			BlockStateModelBufferer.bufferModel(model, pos, BlockAndTintGetter.EMPTY, state, ms, (_, _) -> vb);
 			ms.popPose();
 		}
 	}

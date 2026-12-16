@@ -22,7 +22,7 @@ import net.createmod.catnip.api.client.render.ShadedBlockSbbBuilder;
 import net.createmod.catnip.api.client.render.model.ShadeSeparatedBufferSource;
 import net.createmod.catnip.api.client.render.model.ShadeSeparatedResultConsumer;
 import net.createmod.catnip.api.registry.RegisteredObjectsHelper;
-import net.createmod.catnip.impl.neoforge.render.BakedModelBuffererImpl;
+import net.createmod.catnip.impl.neoforge.render.BlockStateModelBuffererImpl;
 import net.createmod.catnip.impl.neoforge.render.NeoForgeShadedBlockSbbBuilder;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -99,22 +99,22 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 
 	@Override
 	public void bufferModel(BlockStateModel model, BlockPos pos, BlockAndTintGetter level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedBufferSource bufferSource) {
-		BakedModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, bufferSource);
+		BlockStateModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, bufferSource);
 	}
 
 	@Override
 	public void bufferModel(BlockStateModel model, BlockPos pos, BlockAndTintGetter level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedResultConsumer resultConsumer) {
-		BakedModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, resultConsumer);
+		BlockStateModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, resultConsumer);
 	}
 
 	@Override
 	public void bufferBlocks(Iterator<BlockPos> posIterator, BlockAndTintGetter level, @Nullable PoseStack poseStack, boolean renderFluids, ShadeSeparatedBufferSource bufferSource) {
-		BakedModelBuffererImpl.bufferBlocks(posIterator, level, poseStack, renderFluids, bufferSource);
+		BlockStateModelBuffererImpl.bufferBlocks(posIterator, level, poseStack, renderFluids, bufferSource);
 	}
 
 	@Override
 	public void bufferBlocks(Iterator<BlockPos> posIterator, BlockAndTintGetter level, @Nullable PoseStack poseStack, boolean renderFluids, ShadeSeparatedResultConsumer resultConsumer) {
-		BakedModelBuffererImpl.bufferBlocks(posIterator, level, poseStack, renderFluids, resultConsumer);
+		BlockStateModelBuffererImpl.bufferBlocks(posIterator, level, poseStack, renderFluids, resultConsumer);
 	}
 
 	//

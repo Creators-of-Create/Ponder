@@ -21,7 +21,7 @@ import net.createmod.catnip.api.client.render.SuperByteBuffer;
 import net.createmod.catnip.api.client.render.SuperByteBufferBuilder;
 import net.createmod.catnip.api.client.render.SuperByteBufferCache;
 import net.createmod.catnip.api.client.render.SuperByteBufferCache.Compartment;
-import net.createmod.catnip.api.client.render.model.BakedModelBufferer;
+import net.createmod.catnip.api.client.render.model.BlockStateModelBufferer;
 import net.createmod.catnip.api.client.render.model.ShadeSeparatedResultConsumer;
 import net.createmod.catnip.api.data.Pair;
 import net.createmod.catnip.api.math.VecHelper;
@@ -462,7 +462,7 @@ public class WorldSectionElementImpl extends AnimatedSceneElementBase implements
 		level.pushFakeLight(0);
 		level.pushCardinalLighting(SCENE_LIGHTING);
 
-		BakedModelBufferer.bufferBlocks(section.iterator(), level, null, true, sbbBuilder);
+		BlockStateModelBufferer.bufferBlocks(section.iterator(), level, null, true, sbbBuilder);
 
 		level.popCardinalLighting();
 		level.popLight();

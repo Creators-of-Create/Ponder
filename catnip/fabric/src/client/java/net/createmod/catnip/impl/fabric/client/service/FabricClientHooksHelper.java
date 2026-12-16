@@ -16,7 +16,7 @@ import net.createmod.catnip.api.client.render.FluidRenderHelper;
 import net.createmod.catnip.api.client.render.model.ShadeSeparatedBufferSource;
 import net.createmod.catnip.api.client.render.model.ShadeSeparatedResultConsumer;
 import net.createmod.catnip.impl.fabric.client.mixin.ParticleEngineAccessor;
-import net.createmod.catnip.impl.fabric.client.render.BakedModelBuffererImpl;
+import net.createmod.catnip.impl.fabric.client.render.BlockStateModelBuffererImpl;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
@@ -86,21 +86,21 @@ public class FabricClientHooksHelper implements ModClientHooksHelper {
 
 	@Override
 	public void bufferModel(BlockStateModel model, BlockPos pos, BlockAndTintGetter level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedBufferSource bufferSource) {
-		BakedModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, bufferSource);
+		BlockStateModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, bufferSource);
 	}
 
 	@Override
 	public void bufferModel(BlockStateModel model, BlockPos pos, BlockAndTintGetter level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedResultConsumer resultConsumer) {
-		BakedModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, resultConsumer);
+		BlockStateModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, resultConsumer);
 	}
 
 	@Override
 	public void bufferBlocks(Iterator<BlockPos> posIterator, BlockAndTintGetter level, @Nullable PoseStack poseStack, boolean renderFluids, ShadeSeparatedBufferSource bufferSource) {
-		BakedModelBuffererImpl.bufferBlocks(posIterator, level, poseStack, renderFluids, bufferSource);
+		BlockStateModelBuffererImpl.bufferBlocks(posIterator, level, poseStack, renderFluids, bufferSource);
 	}
 
 	@Override
 	public void bufferBlocks(Iterator<BlockPos> posIterator, BlockAndTintGetter level, @Nullable PoseStack poseStack, boolean renderFluids, ShadeSeparatedResultConsumer resultConsumer) {
-		BakedModelBuffererImpl.bufferBlocks(posIterator, level, poseStack, renderFluids, resultConsumer);
+		BlockStateModelBuffererImpl.bufferBlocks(posIterator, level, poseStack, renderFluids, resultConsumer);
 	}
 }

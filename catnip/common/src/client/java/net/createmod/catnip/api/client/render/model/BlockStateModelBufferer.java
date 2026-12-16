@@ -12,8 +12,8 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class BakedModelBufferer {
-	private BakedModelBufferer() {
+public final class BlockStateModelBufferer {
+	private BlockStateModelBufferer() {
 	}
 
 	public static void bufferModel(BlockStateModel model, BlockPos pos, BlockAndTintGetter level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedBufferSource bufferSource) {
