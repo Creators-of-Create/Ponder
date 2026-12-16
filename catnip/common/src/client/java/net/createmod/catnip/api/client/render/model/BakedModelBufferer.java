@@ -7,7 +7,6 @@ import org.jspecify.annotations.Nullable;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.api.client.platform.ModClientHooksHelper;
-import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.core.BlockPos;
@@ -15,10 +14,6 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public final class BakedModelBufferer {
 	private BakedModelBufferer() {
-	}
-
-	public static void submitModel(BlockStateModel model, BlockPos pos, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedBufferSource bufferSource, OrderedSubmitNodeCollector submitNodeCollector) {
-		ModClientHooksHelper.INSTANCE.submitModel(model, pos, state, poseStack, bufferSource, submitNodeCollector);
 	}
 
 	public static void bufferModel(BlockStateModel model, BlockPos pos, BlockAndTintGetter level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedBufferSource bufferSource) {

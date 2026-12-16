@@ -85,11 +85,6 @@ public class FabricClientHooksHelper implements ModClientHooksHelper {
 	}
 
 	@Override
-	public void submitModel(BlockStateModel model, BlockPos pos, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedBufferSource bufferSource, OrderedSubmitNodeCollector submitNodeCollector) {
-		BakedModelBuffererImpl.submitModel(model, pos, state, poseStack, bufferSource, submitNodeCollector);
-	}
-
-	@Override
 	public void bufferModel(BlockStateModel model, BlockPos pos, BlockAndTintGetter level, BlockState state, @Nullable PoseStack poseStack, ShadeSeparatedBufferSource bufferSource) {
 		BakedModelBuffererImpl.bufferModel(model, pos, level, state, poseStack, bufferSource);
 	}
