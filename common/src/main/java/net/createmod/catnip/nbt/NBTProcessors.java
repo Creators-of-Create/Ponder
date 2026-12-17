@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
+import net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class NBTProcessors {
@@ -91,7 +92,7 @@ public final class NBTProcessors {
 			compound = survivalProcessors.get(type).apply(compound);
 		if (compound != null && processors.containsKey(type))
 			return processors.get(type).apply(compound);
-		if (blockEntity instanceof SpawnerBlockEntity)
+		if ((blockEntity instanceof SpawnerBlockEntity) || (blockEntity instanceof TrialSpawnerBlockEntity))
 			return compound;
 		if (state.is(BlockTags.ALL_SIGNS))
 			return signProcessor.apply(compound);
