@@ -158,7 +158,7 @@ public class Outliner {
 		}
 	}
 
-	public void submitOutlines(Vec3 camera, PoseStack ms, SubmitNodeCollector collector, float pt) {
+	public void submitOutlines(PoseStack ms, SubmitNodeCollector collector, Vec3 camera, float pt) {
 		DrawableOutlinePrimitives primitives = new DrawableOutlinePrimitives(camera, ms, collector);
 
 		for (OutlineEntry entry : outlines.values()) {

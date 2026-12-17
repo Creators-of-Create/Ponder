@@ -5,17 +5,16 @@ import java.util.Map;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.createmod.catnip.api.client.render.SuperRenderTypeBuffer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 public class GhostBlocks {
-
-	private final static GhostBlocks instance = new GhostBlocks();
+	private final static GhostBlocks INSTANCE = new GhostBlocks();
 
 	public static GhostBlocks getInstance() {
-		return instance;
+		return INSTANCE;
 	}
 
 	//
@@ -63,11 +62,10 @@ public class GhostBlocks {
 		ghosts.entrySet().removeIf(e -> !e.getValue().isAlive());
 	}
 
-	public void renderAll(PoseStack ms, SuperRenderTypeBuffer buffer, Vec3 camera) {
-		ghosts.forEach((slot, entry) -> {
-			GhostBlockRenderer ghost = entry.ghost;
-			ghost.render(ms, buffer, camera, entry.params);
-		});
+	public void submitAll(PoseStack ms, SubmitNodeCollector collector, Vec3 camera) {
+		for (Entry entry : ghosts.values()) {
+			entry.ghost.submit(ms, collector, camera, entry.params);
+		}
 	}
 
 	static class Entry {
