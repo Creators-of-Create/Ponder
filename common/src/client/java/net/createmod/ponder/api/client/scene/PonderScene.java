@@ -565,7 +565,7 @@ public class PonderScene {
 		public void updateScreenParams(int width, int height, double offset, int guiScale) {
 			this.width = width * guiScale;
 			this.height = height * guiScale;
-			this.offset = offset;
+			this.offset = offset * guiScale;
 			this.guiScale = guiScale;
 			cachedMat = null;
 		}
