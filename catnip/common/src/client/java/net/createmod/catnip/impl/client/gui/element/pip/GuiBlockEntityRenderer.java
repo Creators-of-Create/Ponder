@@ -6,6 +6,8 @@ import net.createmod.catnip.api.client.gui.render.pip.GuiBlockEntityRenderState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
+import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 
 public class GuiBlockEntityRenderer extends PictureInPictureRenderer<GuiBlockEntityRenderState> {
@@ -20,13 +22,17 @@ public class GuiBlockEntityRenderer extends PictureInPictureRenderer<GuiBlockEnt
 
 	@Override
 	protected void renderToTexture(GuiBlockEntityRenderState renderState, PoseStack poseStack) {
+		Minecraft minecraft = Minecraft.getInstance();
+		BlockEntityRenderDispatcher blockEntityRenderDispatcher = minecraft.getBlockEntityRenderDispatcher();
+		FeatureRenderDispatcher featureRenderDispatcher = minecraft.gameRenderer.getFeatureRenderDispatcher();
+
 		CameraRenderState cameraRenderState = new CameraRenderState();
 
-		Minecraft.getInstance().getBlockEntityRenderDispatcher()
+		blockEntityRenderDispatcher
 			.getRenderer(renderState.blockEntityRenderState())
-			.submit(renderState.blockEntityRenderState(), poseStack, Minecraft.getInstance().gameRenderer.getFeatureRenderDispatcher().getSubmitNodeStorage(),
-				cameraRenderState
-			);
+			.submit(renderState.blockEntityRenderState(), poseStack, featureRenderDispatcher.getSubmitNodeStorage(), cameraRenderState);
+
+		featureRenderDispatcher.renderAllFeatures();
 	}
 
 	@Override
