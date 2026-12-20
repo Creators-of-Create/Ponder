@@ -890,9 +890,12 @@ public class PonderUI extends AbstractPonderScreen {
 			return;
 		}
 
+		// FIXME: Previously the text here rotated on the XN axis, however with Matrix3x2fStack that's no longer possible
+		// which means we'll need to figure out some way to get a similar effect but with a 2D pose
 
 		poseStack.translate(0, 6);
 		poseStack.pushMatrix();
+		// FIXME: Wrong, see above comment
 		poseStack.rotate((indexDiff * -90 + Math.signum(indexDiff) * 90) * Constants.DEG_TO_RAD);
 		poseStack.translate(0, -6);
 		ClientFontHelper.drawSplitString(graphics, font, otherTitle, 0, 0, maxTitleWidth, UIRenderHelper.COLOR_TEXT
@@ -902,6 +905,7 @@ public class PonderUI extends AbstractPonderScreen {
 		);
 		poseStack.popMatrix();
 
+		// FIXME: Wrong, see above comment
 		poseStack.rotate((indexDiff * -90) * Constants.DEG_TO_RAD);
 		poseStack.translate(0, -6);
 		ClientFontHelper.drawSplitString(graphics, font, title, 0, 0, maxTitleWidth, UIRenderHelper.COLOR_TEXT

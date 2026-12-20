@@ -47,7 +47,6 @@ public class PonderSceneRenderer extends PictureInPictureRenderer<PonderSceneRen
 		PonderScene scene = state.scene();
 
 		poseStack.pushPose();
-		poseStack.translate(0, 0, -800);
 		SceneTransform transform = scene.getTransform();
 		transform.updateScreenParams(state.width(), state.height(), state.slide(), state.window().guiScale);
 		transform.apply(poseStack, partialTicks);
