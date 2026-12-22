@@ -92,7 +92,7 @@ public final class NBTProcessors {
 			compound = survivalProcessors.get(type).apply(compound);
 		if (compound != null && processors.containsKey(type))
 			return processors.get(type).apply(compound);
-		if ((blockEntity instanceof SpawnerBlockEntity) || (blockEntity instanceof TrialSpawnerBlockEntity))
+		if (blockEntity instanceof SpawnerBlockEntity || blockEntity instanceof TrialSpawnerBlockEntity)
 			return compound;
 		if (state.is(BlockTags.ALL_SIGNS))
 			return signProcessor.apply(compound);
