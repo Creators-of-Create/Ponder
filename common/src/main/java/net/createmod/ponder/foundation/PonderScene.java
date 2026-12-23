@@ -272,7 +272,7 @@ public class PonderScene {
 			forEachVisible(PonderSceneElement.class, e -> e.renderLayer(world, buffer, type, graphics, pt));
 
 		forEachVisible(PonderSceneElement.class, e -> e.renderLast(world, buffer, graphics, pt));
-		camera.set(-transform.xRotation.getValue(pt), transform.yRotation.getValue(pt) + 180);
+		camera.set(-transform.getViewPitch(pt), transform.getViewYaw(pt) + 180);
 		world.renderEntities(ms, buffer, camera, pt);
 		world.renderParticles(ms, buffer, camera, pt);
 		outliner.renderOutlines(ms, buffer, Vec3.ZERO, pt);
@@ -533,6 +533,42 @@ public class PonderScene {
 
 		public LerpedFloat xRotation, yRotation;
 
+		private int yawSteps = 0;
+		private int pitchSteps = 0;
+		
+		public boolean handleCameraKey(int key) {
+		    switch (key) {
+		        case 262 -> yawSteps = (yawSteps - 1) % 8;
+		        case 263 -> yawSteps = (yawSteps + 1) % 8;
+		        case 264 -> pitchSteps = Math.min(8, pitchSteps + 1);
+		        case 265 -> pitchSteps = Math.max(-8, pitchSteps - 1);
+		        case 268 -> {
+		            yawSteps = 0;
+		            pitchSteps = 0;
+		        }
+		        default -> {
+		            return false;
+		        }
+		    }
+		
+		    cachedMat = null;
+		    return true;
+		}
+		
+		public float getViewYaw(float pt) {
+		    return yRotation.getValue(pt) + yawSteps * 45f;
+		}
+		
+		public float getViewPitch(float pt) {
+		    float pitch = xRotation.getValue(pt);
+		
+		    if (pitchSteps == 0)
+		        return pitch;
+		
+		    return Math.max(-85f,
+		        Math.min(85f, pitch + pitchSteps * 15f));
+		}
+
 		// Screen params
 		private int width, height;
 		private double offset;
@@ -571,8 +607,8 @@ public class PonderScene {
 			ms.translate(offset, 0, 0);
 			ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-55));
 			ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(35));
-			ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(xRotation.getValue(pt)));
-			ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRotation.getValue(pt)));
+			ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(getViewPitch(pt)));
+			ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(getViewYaw(pt)));
 
 			UIRenderHelper.flipForGuiRender(ms);
 			float f = 30 * scaleFactor;
@@ -602,8 +638,8 @@ public class PonderScene {
 			vec = vec.subtract(offset, 0, 0);
 			vec = VecHelper.rotate(vec, 55, Axis.Y);
 			vec = VecHelper.rotate(vec, -35, Axis.X);
-			vec = VecHelper.rotate(vec, -xRotation.getValue(pt), Axis.X);
-			vec = VecHelper.rotate(vec, -yRotation.getValue(pt), Axis.Y);
+			vec = VecHelper.rotate(vec, -getViewPitch(pt), Axis.X);
+			vec = VecHelper.rotate(vec, -getViewYaw(pt), Axis.Y);
 
 			float f = 1f / (30 * scaleFactor);
 
