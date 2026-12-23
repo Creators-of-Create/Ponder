@@ -142,6 +142,16 @@ public class PonderUI extends AbstractPonderScreen {
 	private int extendedTickLength = 0;
 	private int extendedTickTimer = 0;
 
+	@Override
+	public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+	    if (modifiers == 0 && !scenes.isEmpty()) {
+	        if (getActiveScene().getTransform().handleCameraKey(keyCode))
+	            return true;
+	    }
+	
+	    return super.keyPressed(keyCode, scanCode, modifiers);
+	}
+
 	public static PonderUI of(ResourceLocation id) {
 		return new PonderUI(PonderIndex.getSceneAccess().compile(id));
 	}
