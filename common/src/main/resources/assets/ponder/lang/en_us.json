@@ -22,6 +22,11 @@
   "ponder.ponder.shared.ctrl_and": "Ctrl +",
   "key.ponder.ponder": "Ponder",
   "key.categories.ponder": "Ponder",
+  "key.ponder.rotate_right": "Rotate View Right",
+  "key.ponder.rotate_left": "Rotate View Left",
+  "key.ponder.rotate_down": "Rotate View Down",
+  "key.ponder.rotate_up": "Rotate View Up",
+  "key.ponder.reset_camera": "Reset View",
 
   "catnip.ui.client_config_button_label": "Client Config",
   "catnip.ui.common_config_button_label": "Common Config",
