@@ -145,7 +145,7 @@ public class PonderUI extends AbstractPonderScreen {
 	@Override
 	public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
 	    if (modifiers == 0 && !scenes.isEmpty()) {
-	        if (getActiveScene().getTransform().handleCameraKey(keyCode))
+	        if (getActiveScene().getTransform().handleCameraKey(keyCode, scanCode))
 	            return true;
 	    }
 	
