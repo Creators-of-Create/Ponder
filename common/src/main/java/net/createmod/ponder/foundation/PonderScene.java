@@ -1,6 +1,7 @@
 package net.createmod.ponder.foundation;
 
 import static net.createmod.ponder.api.registration.StoryBoardEntry.SceneOrderingEntry;
+import net.createmod.ponder.enums.PonderKeybinds;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -536,24 +537,31 @@ public class PonderScene {
 		private int yawSteps = 0;
 		private int pitchSteps = 0;
 		
-		public boolean handleCameraKey(int key) {
-		    switch (key) {
-		        case 262 -> yawSteps = (yawSteps - 1) % 8;
-		        case 263 -> yawSteps = (yawSteps + 1) % 8;
-		        case 264 -> pitchSteps = Math.min(8, pitchSteps + 1);
-		        case 265 -> pitchSteps = Math.max(-8, pitchSteps - 1);
-		        case 268 -> {
-		            yawSteps = 0;
-		            pitchSteps = 0;
-		        }
-		        default -> {
-		            return false;
-		        }
-		    }
-		
-		    cachedMat = null;
-		    return true;
-		}
+		public boolean handleCameraKey(int key, int scanCode) {
+	    for (PonderKeybinds binding : PonderKeybinds.values()) {
+	        if (!binding.matches(key, scanCode))
+	            continue;
+	
+	        switch (binding) {
+	            case ROTATE_RIGHT -> yawSteps = (yawSteps - 1) % 8;
+	            case ROTATE_LEFT -> yawSteps = (yawSteps + 1) % 8;
+	            case ROTATE_DOWN -> pitchSteps = Math.min(8, pitchSteps + 1);
+	            case ROTATE_UP -> pitchSteps = Math.max(-8, pitchSteps - 1);
+	            case RESET_CAMERA -> {
+	                yawSteps = 0;
+	                pitchSteps = 0;
+	            }
+	            default -> {
+	                continue;
+	            }
+	        }
+	
+	        cachedMat = null;
+	        return true;
+	    }
+	
+	    return false;
+	}
 		
 		public float getViewYaw(float pt) {
 		    return yRotation.getValue(pt) + yawSteps * 45f;
