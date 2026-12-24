@@ -20,5 +20,10 @@
   "ponder.ui.index_title": "Vorschau-Index",
   "ponder.ponder.shared.sneak_and": "Schleichen +",
   "ponder.ponder.shared.ctrl_and": "Strg +",
-  "key.ponder.ponder": "Nachgrübeln"
+  "key.ponder.ponder": "Nachgrübeln",
+  "key.ponder.rotate_right": "Ansicht nach Rechts drehen",
+  "key.ponder.rotate_left": "Ansicht nach Links drehen",
+  "key.ponder.rotate_down": "Ansicht nach Unten drehen",
+  "key.ponder.rotate_up": "Ansicht nach Oben drehen",
+  "key.ponder.reset_camera": "Ansicht zurücksetzen"
 }
